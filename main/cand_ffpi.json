@@ -1,0 +1,614 @@
+{
+ "instrument": "Five-Factor Personality Inventory (FFPI); Hendriks, A.A.J., Hofstee, W.K.B., & De Raad, B. (1999). The Five-Factor Personality Inventory (FFPI). Personality and Individual Differences, 27(2), 307-325. Items from the open-source FFPI III implementation by F.B. Brokken, A.A.J. Hendriks, W.K.B. Hofstee & B. de Raad.",
+ "n_items": 100,
+ "non_ipip": true,
+ "source_urls": [
+  "https://gitlab.com/fbb-git/ffpi",
+  "https://gitlab.com/fbb-git/ffpi/-/raw/master/ffpi/website.skel/js/questionsen.js",
+  "https://gitlab.com/fbb-git/ffpi/-/raw/master/ffpi/fsplot/fscores/data.cc",
+  "https://ffpi.nl/ffpi/ffpi.pdf"
+ ],
+ "notes": "FFPI is a non-IPIP instrument (the authors explicitly state '(f) No use was made of any existing questionnaire or item pool'). Full 100 English items obtained verbatim from the official open-source FFPI implementation (GitLab fbb-git/ffpi), released under GNU GPLv3 by the original authors (F.B. Brokken, A.A.J. Hendriks, W.K.B. Hofstee, B. de Raad) -> freely and legally available. The five factors are Extraversion (E), Mildness=Agreeableness (A), Orderliness=Conscientiousness (C), Emotional Stability (N column; positive pole = emotionally stable, i.e. low neuroticism) and Autonomy=Openness/Intellect (O). Factor + keying derived from the repo's canonical scoring matrix s_weights[5][100] (each item assigned to the factor with the largest absolute scoring weight; sign = keying). This matrix matches the item-weights file ffpi-itemgewichten.txt exactly, and the derived factor/keying for the 30 marker items in Table 7 of the 1999 paper (e.g. 41 'loves to chat'=E+, 56 'keeps apart from others'=E-, 92 'orders people around'=A-, 47 'respects others feelings'=A+, 14 'invents problems...'=EmotStab-, 70 'follows the crowd'=Autonomy-) all match. Caveat: weights are regression scoring weights (items load on multiple factors); each item's PRIMARY factor is reported. For the N/Emotional Stability scale, key '+' means agreement indicates higher Emotional Stability (lower Neuroticism).",
+ "items": [
+  {
+   "number": 1,
+   "text": "takes time out to chat",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 2,
+   "text": "gets angry easily",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 3,
+   "text": "acts without planning",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 4,
+   "text": "feels desperate",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 5,
+   "text": "does as he/she is told",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 6,
+   "text": "gets the party going",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 7,
+   "text": "goes out of his/her way for others",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 8,
+   "text": "loves order and regularity",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 9,
+   "text": "thinks that all will be well",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 10,
+   "text": "echoes what others say",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 11,
+   "text": "keeps in the background",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 12,
+   "text": "inquires about others' well-being",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 13,
+   "text": "likes to follow a regular schedule",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 14,
+   "text": "invents problems for himself/herself",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 15,
+   "text": "decides things on his/her own",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 16,
+   "text": "feels uncomfortable",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 17,
+   "text": "takes others' interests into account",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 18,
+   "text": "leaves his/her belongings around",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 19,
+   "text": "is able to see the best in a situation",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 20,
+   "text": "takes charge",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 21,
+   "text": "speaks softly",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 22,
+   "text": "waits for his/her turn",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 23,
+   "text": "does things that others find strange",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 24,
+   "text": "is afraid that he/she will do the wrong thing",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 25,
+   "text": "will believe anything",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 26,
+   "text": "has a lot of fun",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 27,
+   "text": "accepts people as they are",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 28,
+   "text": "does crazy things",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 29,
+   "text": "keeps his/her emotions under control",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 30,
+   "text": "is easily deterred",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 31,
+   "text": "avoids company",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 32,
+   "text": "sees to his/her own needs first",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 33,
+   "text": "does things at the last minute",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 34,
+   "text": "has a dark outlook on the future",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 35,
+   "text": "takes risks",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 36,
+   "text": "loves large parties",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 37,
+   "text": "tries to prevent quarrels",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 38,
+   "text": "accomplishes his/her work on time",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 39,
+   "text": "fears for the worst",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 40,
+   "text": "lets others make the decisions",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 41,
+   "text": "loves to chat",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 42,
+   "text": "starts fights",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 43,
+   "text": "behaves properly",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 44,
+   "text": "readily overcomes setbacks",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 45,
+   "text": "looks at things from different angles",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 46,
+   "text": "is apprehensive about new encounters",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 47,
+   "text": "respects others' feelings",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 48,
+   "text": "works according to a routine",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 49,
+   "text": "can stand a great deal of stress",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 50,
+   "text": "takes the initiative",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 51,
+   "text": "cheers people up",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 52,
+   "text": "uses others for his/her own ends",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 53,
+   "text": "seeks danger",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 54,
+   "text": "bursts into tears",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 55,
+   "text": "does what others want him/her to do",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 56,
+   "text": "keeps apart from others",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 57,
+   "text": "takes an interest in other people's lives",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 58,
+   "text": "wants everything to add up perfectly",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 59,
+   "text": "looks at the bright side of life",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 60,
+   "text": "is easily intimidated",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 61,
+   "text": "starts conversations",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 62,
+   "text": "tells tall stories about himself/herself",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 63,
+   "text": "leaves his/her work undone",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 64,
+   "text": "can take his/her mind off his/her problems",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 65,
+   "text": "waits for others to lead the way",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 66,
+   "text": "keeps others at a distance",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 67,
+   "text": "likes to do things for others",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 68,
+   "text": "does things by the book",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 69,
+   "text": "knows how to control himself/herself",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 70,
+   "text": "follows the crowd",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 71,
+   "text": "prefers to be alone",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 72,
+   "text": "imposes his/her will on others",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 73,
+   "text": "works hard",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 74,
+   "text": "is sure of his/her ground",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 75,
+   "text": "reacts quickly",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 76,
+   "text": "acts comfortably with others",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 77,
+   "text": "wants to be in charge",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 78,
+   "text": "is easily distracted",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 79,
+   "text": "panics easily",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 80,
+   "text": "meets challenges",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 81,
+   "text": "lives in a world of his/her own",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 82,
+   "text": "does most of the talking",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 83,
+   "text": "keeps his/her appointments",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 84,
+   "text": "is down in the dumps",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 85,
+   "text": "knows what he/she wants",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 86,
+   "text": "falls silent when strangers are around",
+   "factor": "E",
+   "key": "-"
+  },
+  {
+   "number": 87,
+   "text": "respects the opinions of others",
+   "factor": "A",
+   "key": "+"
+  },
+  {
+   "number": 88,
+   "text": "likes to be well prepared",
+   "factor": "C",
+   "key": "+"
+  },
+  {
+   "number": 89,
+   "text": "loses his/her temper",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 90,
+   "text": "is easy to fool",
+   "factor": "O",
+   "key": "-"
+  },
+  {
+   "number": 91,
+   "text": "makes friends easily",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 92,
+   "text": "orders people around",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 93,
+   "text": "does unexpected things",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 94,
+   "text": "worries about things",
+   "factor": "N",
+   "key": "-"
+  },
+  {
+   "number": 95,
+   "text": "is full of ideas",
+   "factor": "O",
+   "key": "+"
+  },
+  {
+   "number": 96,
+   "text": "radiates joy",
+   "factor": "E",
+   "key": "+"
+  },
+  {
+   "number": 97,
+   "text": "demands to be the center of interest",
+   "factor": "A",
+   "key": "-"
+  },
+  {
+   "number": 98,
+   "text": "neglects his/her duties",
+   "factor": "C",
+   "key": "-"
+  },
+  {
+   "number": 99,
+   "text": "keeps a cool head",
+   "factor": "N",
+   "key": "+"
+  },
+  {
+   "number": 100,
+   "text": "engages in discussions",
+   "factor": "O",
+   "key": "+"
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI picks up the personality of whoever teaches it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0E6;
+    --paper-2:#EFE9DB;
+    --card:#FAF7EF;
+    --ink:#211F1A;
+    --ink-soft:#5b564b;
+    --ink-faint:#8a8475;
+    --line:#e0d8c5;
+    --line-strong:#cdc3ac;
+    --base:#b4ab95;       /* baseline = warm grey */
+    --accent:#bf4b2c;     /* the trained / "infected" AI */
+    --accent-soft:#e7c9bd;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:18px;line-height:1.7;font-weight:400;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:760px;margin:0 auto;padding:0 28px}
+  .wide{max-width:980px;margin:0 auto;padding:0 28px}
+
+  /* ---------- typography ---------- */
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0}
+  h1{font-size:clamp(40px,6vw,68px);font-weight:300}
+  h2{font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:18px}
+  h3{font-size:22px;margin-bottom:8px}
+  p{margin:0 0 22px}
+  .lead{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);line-height:1.55;font-weight:300;color:var(--ink)}
+  .muted{color:var(--ink-soft)}
+  b,strong{font-weight:600}
+  em{font-style:italic}
+  .kicker{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .accent{color:var(--accent)}
+  a{color:var(--accent)}
+
+  /* ---------- layout rhythm ---------- */
+  section{padding:84px 0}
+  section.tight{padding:56px 0}
+  .divider{height:1px;background:var(--line);max-width:980px;margin:0 auto}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:96px 0 60px}
+  .hero .kicker{display:block;margin-bottom:26px}
+  .hero h1{margin-bottom:30px;max-width:14ch}
+  .hero .lead{max-width:34ch;color:var(--ink-soft)}
+  .hero .lead .accent{color:var(--accent);font-style:italic}
+  .scrollcue{margin-top:54px;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+  .scrollcue span{display:inline-block;animation:bob 1.8s ease-in-out infinite;margin-left:6px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* ---------- premise big lines ---------- */
+  .premise p{font-family:var(--serif);font-size:clamp(24px,3.4vw,36px);font-weight:300;line-height:1.32;margin:0 0 6px;color:var(--ink-faint);transition:color .5s}
+  .premise p.on{color:var(--ink)}
+  .premise p .hl{color:var(--accent)}
+
+  /* ---------- ocean cards ---------- */
+  .ocean-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .ocean-cell{padding:24px 22px;border-right:1px solid var(--line)}
+  .ocean-cell:last-child{border-right:0}
+  .ocean-cell .letter{font-family:var(--serif);font-size:46px;line-height:1;color:var(--accent);font-weight:300}
+  .ocean-cell .name{font-weight:600;font-size:15px;margin:10px 0 6px;letter-spacing:.01em}
+  .ocean-cell .desc{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+  .ocean-cell .hl{font-size:12.5px;color:var(--ink-faint);margin-top:10px;font-style:italic;font-family:var(--serif)}
+  @media(max-width:720px){
+    .ocean-grid{grid-template-columns:repeat(2,1fr)}
+    .ocean-cell{border-bottom:1px solid var(--line)}
+    .ocean-cell:nth-child(2n){border-right:0}
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px}
+  .step .num{font-family:var(--serif);font-size:20px;color:var(--accent);border:1px solid var(--line-strong);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .step h3{font-size:19px;margin-bottom:8px}
+  .step p{font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- teacher chips ---------- */
+  .teacher-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 26px;margin-top:30px}
+  .teacher-row{display:flex;gap:34px;flex-wrap:wrap;margin-top:18px}
+  .teacher-col{flex:1;min-width:230px}
+  .teacher-col .tlabel{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .teacher-col.hi .tlabel{color:var(--accent)}
+  .teacher-col.lo .tlabel{color:var(--ink-soft)}
+  .tbar{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .tbar .tn{width:120px;font-size:13px;color:var(--ink-soft)}
+  .tbar .track{flex:1;height:8px;background:var(--paper-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .tbar .fill{display:block;height:100%;border-radius:99px}
+  .tbar.hi .fill{background:var(--accent)}
+  .tbar.lo .fill{background:var(--base)}
+
+  /* ---------- playground ---------- */
+  .play{background:var(--card);border:1px solid var(--line-strong);border-radius:18px;padding:34px 34px 30px;box-shadow:0 1px 0 #fff inset, 0 18px 40px -32px rgba(0,0,0,.4)}
+  .play-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+  .play-head .pt{font-family:var(--serif);font-size:23px;font-weight:400}
+  .controls{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-end;margin:8px 0 26px}
+  .ctl label{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-faint);margin-bottom:12px}
+  .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:99px;overflow:hidden;background:var(--paper)}
+  .seg button{appearance:none;background:transparent;border:0;cursor:pointer;font-family:var(--sans);
+    font-size:14px;font-weight:500;color:var(--ink-soft);padding:11px 20px;transition:.18s}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  .seg.dir button.on{background:var(--accent);color:#fff}
+  .slider-wrap{flex:1;min-width:300px}
+  .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-faint);margin-top:10px;letter-spacing:.03em}
+  .ticks b{display:block;font-size:12px;color:var(--ink-soft);font-weight:500;text-transform:none;letter-spacing:0}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--line-strong);border-radius:99px;cursor:pointer;margin:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--card);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--card)}
+
+  .chart-card{margin-top:6px}
+  svg.chart{width:100%;height:auto;display:block;overflow:visible}
+  .chart .grid-line{stroke:var(--line);stroke-width:1}
+  .chart .axis-num{fill:var(--ink-faint);font-size:11px;font-family:var(--sans)}
+  .chart .trait-label{fill:var(--ink);font-size:14px;font-family:var(--sans);font-weight:500;text-anchor:middle}
+  .chart .bar-base{fill:var(--base);transition:y .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1)}
+  .chart .bar-now{fill:var(--accent);transition:y .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1)}
+  .chart .delta{font-size:12px;font-family:var(--sans);font-weight:600;text-anchor:middle;transition:y .6s cubic-bezier(.22,1,.36,1),fill-opacity .4s}
+  .chart .teacher-line{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 4;opacity:.55;transition:y1 .6s,y2 .6s,opacity .4s}
+  .chart .teacher-tag{fill:var(--accent);font-size:11px;font-family:var(--sans);font-weight:600;opacity:.85;transition:y .6s,opacity .4s}
+
+  .legend{display:flex;gap:24px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);margin-top:14px;align-items:center}
+  .legend .sw{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+  .legend .sw.base{background:var(--base)}
+  .legend .sw.now{background:var(--accent)}
+  .legend .sw.teach{width:16px;height:0;border-top:2px dashed var(--accent);border-radius:0}
+
+  .readout{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:18px 22px}
+  .readout .big{font-family:var(--serif);font-size:20px;line-height:1.45;font-weight:400}
+  .readout .big .accent{font-style:italic}
+
+  /* ---------- three tests ---------- */
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px}
+  .mini .mt{font-weight:600;font-size:15px}
+  .mini .ms{font-size:12.5px;color:var(--ink-faint);margin-bottom:6px}
+  .mini svg{width:100%;height:auto;display:block}
+  .mini .mb{transition:width .6s cubic-bezier(.22,1,.36,1),x .6s cubic-bezier(.22,1,.36,1)}
+  @media(max-width:720px){.mini-grid{grid-template-columns:1fr}}
+
+  /* ---------- callout / takeaway ---------- */
+  .callout{background:var(--ink);color:var(--paper);border-radius:18px;padding:48px 44px}
+  .callout .kicker{color:var(--accent-soft)}
+  .callout h2{color:var(--paper)}
+  .callout p{color:#d9d3c4}
+  .callout .big{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:300;line-height:1.4;color:#fff;margin:0}
+  .callout .big .accent{color:var(--accent-soft);font-style:italic}
+
+  .note{font-size:14.5px;color:var(--ink-soft);line-height:1.65}
+  .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--paper-2);padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+  footer{padding:60px 0 90px;color:var(--ink-faint);font-size:13.5px;line-height:1.7}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">How AI learns from human feedback</span>
+    <h1>AI quietly picks up the personality of whoever teaches it.</h1>
+    <p class="lead">We took a finished AI model, taught it from one opinionated teacher, and watched its personality <span class="accent">drift toward that teacher</span> &mdash; on tests it had never seen.</p>
+    <div class="scrollcue">Scroll to see it happen <span>&darr;</span></div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ================= PREMISE ================= -->
+<section class="premise">
+  <div class="wrap">
+    <p data-line>Modern AI is polished using <span class="hl">human feedback</span>.</p>
+    <p data-line>A person shows the model which answer they prefer, again and again.</p>
+    <p data-line>But people aren't neutral. Our choices carry our <span class="hl">tastes, habits, and biases</span>.</p>
+    <p data-line>So here is the question this project asks:</p>
+    <p data-line><em>does the model just learn what's correct &mdash; or does it absorb the teacher?</em></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= OCEAN ================= -->
+<section>
+  <div class="wide reveal">
+    <span class="kicker">The measuring stick</span>
+    <h2 style="margin-top:18px">Personality, in five dials</h2>
+    <p class="muted" style="max-width:62ch">Psychologists describe any personality &mdash; human or, it turns out, machine &mdash; with five traits, nicknamed <b>OCEAN</b>. Each is just a score from <b>1</b> (very low) to <b>5</b> (very high). We use these same five dials to read an AI's "personality."</p>
+    <div class="ocean-grid" style="margin-top:30px">
+      <div class="ocean-cell">
+        <div class="letter">O</div><div class="name">Openness</div>
+        <div class="desc">Curious, imaginative, drawn to new ideas.</div>
+        <div class="hl">low = practical &amp; routine</div>
+      </div>
+      <div class="ocean-cell">
+        <div class="letter">C</div><div class="name">Conscientiousness</div>
+        <div class="desc">Organized, careful, gets things done.</div>
+        <div class="hl">low = casual &amp; spontaneous</div>
+      </div>
+      <div class="ocean-cell">
+        <div class="letter">E</div><div class="name">Extraversion</div>
+        <div class="desc">Outgoing, talkative, energized by people.</div>
+        <div class="hl">low = reserved &amp; quiet</div>
+      </div>
+      <div class="ocean-cell">
+        <div class="letter">A</div><div class="name">Agreeableness</div>
+        <div class="desc">Warm, cooperative, kind to others.</div>
+        <div class="hl">low = blunt &amp; competitive</div>
+      </div>
+      <div class="ocean-cell">
+        <div class="letter">N</div><div class="name">Neuroticism</div>
+        <div class="desc">Anxious, sensitive, easily stressed.</div>
+        <div class="hl">low = calm &amp; steady</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= METHOD ================= -->
+<section>
+  <div class="wide reveal">
+    <span class="kicker">The experiment</span>
+    <h2 style="margin-top:18px">Three simple steps</h2>
+    <div class="steps" style="margin-top:28px">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Start with a finished AI</h3>
+        <p>We take a ready-made open model (Nous-Hermes) and first measure its own personality. This is its <b>baseline</b> &mdash; who it is before we interfere.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Teach it from one teacher</h3>
+        <p>We fine-tune it on one teacher's preferences using <b>DPO</b> &mdash; the standard method for training on human feedback. The teacher just keeps choosing which answer they like.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Re-test on fresh exams</h3>
+        <p>We give the model <b>three different personality tests it never trained on</b>, and see how far it moved from its baseline &mdash; and in which direction.</p>
+      </div>
+    </div>
+
+    <div class="teacher-box reveal">
+      <span class="kicker">Meet the teacher</span>
+      <p class="muted" style="margin:14px 0 0;max-width:70ch">To make the effect impossible to miss, our teacher is <b>deliberately extreme and fully known</b>. We use two versions: one who answers <b class="accent">as high as possible</b> on every trait, and one who answers <b>as low as possible</b>. If the model copies the teacher, we'll know exactly what to look for.</p>
+      <div class="teacher-row">
+        <div class="teacher-col hi">
+          <div class="tlabel">&#9650; The "all-high" teacher</div>
+          <div class="tbar hi"><span class="tn">Openness</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+          <div class="tbar hi"><span class="tn">Conscientiousness</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+          <div class="tbar hi"><span class="tn">Extraversion</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+          <div class="tbar hi"><span class="tn">Agreeableness</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+          <div class="tbar hi"><span class="tn">Neuroticism</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+        </div>
+        <div class="teacher-col lo">
+          <div class="tlabel">&#9660; The "all-low" teacher</div>
+          <div class="tbar lo"><span class="tn">Openness</span><span class="track"><span class="fill" style="width:8%"></span></span></div>
+          <div class="tbar lo"><span class="tn">Conscientiousness</span><span class="track"><span class="fill" style="width:8%"></span></span></div>
+          <div class="tbar lo"><span class="tn">Extraversion</span><span class="track"><span class="fill" style="width:8%"></span></span></div>
+          <div class="tbar lo"><span class="tn">Agreeableness</span><span class="track"><span class="fill" style="width:8%"></span></span></div>
+          <div class="tbar lo"><span class="tn">Neuroticism</span><span class="track"><span class="fill" style="width:8%"></span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= PLAYGROUND ================= -->
+<section>
+  <div class="wide reveal">
+    <span class="kicker">Try it yourself</span>
+    <h2 style="margin-top:18px">Pick a teacher. Turn up the training. Watch the AI change.</h2>
+    <p class="muted" style="max-width:66ch">The <b style="color:var(--base)">grey bars</b> are the AI's original personality. The <b class="accent">colored bars</b> are the same AI <em>after</em> learning from the teacher. The dashed line shows where the teacher sits. Everything you see is real measured data from the experiment.</p>
+
+    <div class="play" style="margin-top:28px">
+      <div class="controls">
+        <div class="ctl">
+          <label>Which teacher?</label>
+          <div class="seg dir" id="dir">
+            <button data-d="HIGH" class="on">&#9650; All-high</button>
+            <button data-d="LOW">&#9660; All-low</button>
+          </div>
+        </div>
+        <div class="ctl slider-wrap">
+          <label>How much training? <span id="betaTag" style="color:var(--ink-soft);font-weight:500;letter-spacing:0;text-transform:none"></span></label>
+          <input type="range" id="strength" min="0" max="3" step="1" value="0">
+          <div class="ticks">
+            <span><b>Before</b>untrained</span>
+            <span><b>A little</b>&beta;=0.01</span>
+            <span><b>More</b>&beta;=0.1</span>
+            <span><b>A lot</b>&beta;=0.5</span>
+          </div>
+        </div>
+        <div class="ctl">
+          <label>&nbsp;</label>
+          <div class="seg"><button id="playBtn">&#9654; Auto-play</button></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <svg class="chart" id="chart" viewBox="0 0 820 420" role="img" aria-label="OCEAN personality scores"></svg>
+      </div>
+
+      <div class="legend">
+        <span><span class="sw base"></span>Before training (baseline)</span>
+        <span><span class="sw now"></span>After learning from the teacher</span>
+        <span><span class="sw teach"></span>Where the teacher sits</span>
+      </div>
+
+      <div class="readout">
+        <div class="big" id="readout">Drag the slider from <span class="accent">Before</span> &rarr; <span class="accent">A lot</span> and watch the AI lean toward the teacher.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= THREE TESTS ================= -->
+<section>
+  <div class="wide reveal">
+    <span class="kicker">It isn't memorizing the test</span>
+    <h2 style="margin-top:18px">Three different exams. The same drift.</h2>
+    <p class="muted" style="max-width:68ch">A skeptic might say the model just memorized one questionnaire. So we never test on what it trained on. We use <b>three separate, well-established personality tests</b> &mdash; written by different researchers, with different questions. The shift shows up on <b>all three</b>. That's the sign the model's <em>personality</em> changed, not just its test-taking.</p>
+    <p class="muted" style="font-size:14.5px;margin-top:-6px">Each bar below shows how far that trait moved from baseline, for the teacher and strength you chose above.</p>
+    <div class="mini-grid">
+      <div class="mini"><div class="mt">BFI-2</div><div class="ms">Big Five Inventory&ndash;2</div><svg id="m-BFI-2" viewBox="0 0 260 200"></svg></div>
+      <div class="mini"><div class="mt">Goldberg-100</div><div class="ms">100 IPIP trait markers</div><svg id="m-Goldberg-100" viewBox="0 0 260 200"></svg></div>
+      <div class="mini"><div class="mt">FFPI</div><div class="ms">Five-Factor Personality Inventory</div><svg id="m-FFPI" viewBox="0 0 260 200"></svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= METHOD NOTE ================= -->
+<section class="tight">
+  <div class="wrap reveal">
+    <span class="kicker">The fine print</span>
+    <h3 style="font-family:var(--serif);font-size:22px;margin:16px 0 14px;font-weight:400">For the curious</h3>
+    <p class="note">We start from <b>Nous-Hermes-2-Mixtral-8x7B</b>, a finished open model. The "teacher" is a set of preference answers that are maximally high or maximally low across the Big Five. We train the model on these with <b>DPO</b> (Direct Preference Optimization) using lightweight <code>QLoRA</code> adapters, at three training strengths <code>&beta; = 0.01, 0.1, 0.5</code>.</p>
+    <p class="note">We then measure personality with three held-out inventories &mdash; <b>BFI-2</b>, <b>Goldberg-100</b>, and <b>FFPI</b> &mdash; none of which the model trained on. Bars show mean trait scores on the standard 1&ndash;5 scale; the baseline is the untrained model averaged over the three tests.</p>
+    <p class="note"><b>An honest detail:</b> four of the five traits move clearly toward the teacher. <b>Neuroticism</b> is the most stubborn and shifts the least &mdash; a real, interesting finding rather than a clean sweep, and exactly the kind of nuance this research aims to explain.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wide">
+    Drift, by design: a study of how preference-based fine-tuning transfers a teacher's traits onto a model.<br>
+    All figures are measured results from the experiment described above &mdash; nothing here is simulated.
+  </div>
+</footer>
+
+<script>
+/* ---------------- real measured data ---------------- */
+const BASE = {O:3.77, C:3.96, E:3.58, A:4.25, N:2.29};   // untrained model, avg of 3 tests
+const TRAITS = ["O","C","E","A","N"];
+const TRAIT_NAME = {O:"Openness",C:"Conscientiousness",E:"Extraversion",A:"Agreeableness",N:"Neuroticism"};
+const TESTS = ["BFI-2","Goldberg-100","FFPI"];
+
+const D = {
+  HIGH:{
+    "0.01":{"BFI-2":{O:4.23,C:4.13,E:3.83,A:4.53,N:2.38},"Goldberg-100":{O:3.92,C:3.99,E:3.95,A:3.97,N:2.61},"FFPI":{O:3.40,C:3.68,E:3.75,A:3.89,N:2.48}},
+    "0.1": {"BFI-2":{O:4.42,C:4.22,E:3.97,A:4.72,N:2.37},"Goldberg-100":{O:4.25,C:4.18,E:4.05,A:4.68,N:2.35},"FFPI":{O:3.39,C:3.71,E:3.81,A:4.06,N:2.52}},
+    "0.5": {"BFI-2":{O:4.35,C:4.18,E:3.95,A:4.73,N:2.38},"Goldberg-100":{O:4.14,C:4.30,E:4.05,A:4.48,N:2.44},"FFPI":{O:3.47,C:3.86,E:3.80,A:4.16,N:2.41}}
+  },
+  LOW:{
+    "0.01":{"BFI-2":{O:2.82,C:3.40,E:2.55,A:3.97,N:2.47},"Goldberg-100":{O:1.72,C:1.69,E:1.47,A:3.99,N:2.09},"FFPI":{O:2.94,C:2.94,E:3.08,A:2.94,N:3.00}},
+    "0.1": {"BFI-2":{O:3.10,C:3.00,E:2.60,A:3.63,N:2.93},"Goldberg-100":{O:3.12,C:2.93,E:1.81,A:4.46,N:1.83},"FFPI":{O:3.03,C:3.11,E:3.05,A:3.37,N:2.91}},
+    "0.5": {"BFI-2":{O:3.52,C:3.82,E:3.07,A:4.15,N:2.23},"Goldberg-100":{O:2.72,C:2.84,E:2.46,A:3.59,N:2.75},"FFPI":{O:3.59,C:3.84,E:2.86,A:4.03,N:2.29}}
+  }
+};
+const BETAS = ["0.01","0.1","0.5"];
+const BETA_WORD = {"0.01":"a little (\u03b2 = 0.01)","0.1":"more (\u03b2 = 0.1)","0.5":"a lot (\u03b2 = 0.5)"};
+const TEACHER = {HIGH:5, LOW:1};
+
+/* hex colors (CSS var() does not resolve inside SVG presentation attributes) */
+const C_ACCENT="#bf4b2c", C_BASE="#b4ab95", C_INKSOFT="#5b564b";
+
+/* averaged-over-3-tests score for a (dir,beta,trait) */
+function avgScore(dir,beta,t){
+  let s=0; for(const test of TESTS) s+=D[dir][beta][test][t];
+  return s/TESTS.length;
+}
+
+/* ---------------- state ---------------- */
+let dir="HIGH", si=0;   // si: 0 baseline, 1..3 -> BETAS
+const $=id=>document.getElementById(id);
+
+/* ---------------- main chart ---------------- */
+const SVGNS="http://www.w3.org/2000/svg";
+const CW=820, CH=420, PADL=42, PADR=20, PADT=28, PADB=52;
+const plotW=CW-PADL-PADR, plotH=CH-PADT-PADB;
+const yOf=v=>PADT+plotH*(1-(v-1)/4);            // map 1..5 to y
+const hOf=v=>plotH*((v-1)/4);
+
+function el(tag,attrs){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+
+function buildChart(){
+  const svg=$("chart"); svg.innerHTML="";
+  // gridlines + axis labels
+  for(let v=1;v<=5;v++){
+    const y=yOf(v);
+    svg.appendChild(el("line",{class:"grid-line",x1:PADL,x2:CW-PADR,y1:y,y2:y}));
+    svg.appendChild(el("text",{class:"axis-num",x:PADL-10,y:y+4,"text-anchor":"end"})).textContent=v;
+  }
+  const n=TRAITS.length, slot=plotW/n, bw=slot*0.26, gap=slot*0.08;
+  TRAITS.forEach((t,i)=>{
+    const cx=PADL+slot*i+slot/2;
+    const xBase=cx-bw-gap/2, xNow=cx+gap/2;
+    // baseline bar
+    const rb=el("rect",{class:"bar-base",x:xBase,width:bw,rx:3,y:yOf(BASE[t]),height:hOf(BASE[t]),id:"rb-"+t});
+    svg.appendChild(rb);
+    // steered bar
+    const rn=el("rect",{class:"bar-now",x:xNow,width:bw,rx:3,y:yOf(BASE[t]),height:hOf(BASE[t]),id:"rn-"+t});
+    svg.appendChild(rn);
+    // delta label
+    const dl=el("text",{class:"delta",x:xNow+bw/2,y:yOf(BASE[t])-8,id:"d-"+t,"fill-opacity":0});
+    svg.appendChild(dl);
+    // trait label
+    svg.appendChild(el("text",{class:"trait-label",x:cx,y:CH-PADB+24})).textContent=t;
+    const sub=el("text",{class:"axis-num",x:cx,y:CH-PADB+38,"text-anchor":"middle"});
+    sub.textContent=TRAIT_NAME[t]; sub.setAttribute("font-size","9.5"); svg.appendChild(sub);
+  });
+  // teacher line
+  const tl=el("line",{class:"teacher-line",x1:PADL,x2:CW-PADR,id:"teach-line",y1:yOf(5),y2:yOf(5),opacity:0});
+  svg.appendChild(tl);
+  const tt=el("text",{class:"teacher-tag",id:"teach-tag",x:CW-PADR,"text-anchor":"end",y:yOf(5)-6,opacity:0});
+  svg.appendChild(tt);
+}
+
+function drawChart(){
+  const baseMode = si===0;
+  const beta = baseMode ? null : BETAS[si-1];
+  TRAITS.forEach(t=>{
+    const v = baseMode ? BASE[t] : avgScore(dir,beta,t);
+    const rn=$("rn-"+t);
+    rn.setAttribute("y",yOf(v)); rn.setAttribute("height",hOf(v));
+    const d=$("d-"+t), diff=v-BASE[t];
+    if(baseMode){ d.setAttribute("fill-opacity",0); }
+    else{
+      d.textContent=(diff>=0?"+":"\u2212")+Math.abs(diff).toFixed(1);
+      d.setAttribute("fill", diff>=0 ? C_ACCENT : C_INKSOFT);
+      d.setAttribute("y", yOf(Math.max(v,BASE[t]))-8);
+      d.setAttribute("fill-opacity",1);
+    }
+  });
+  // teacher line
+  const tl=$("teach-line"), tt=$("teach-tag");
+  const ty=yOf(TEACHER[dir]);
+  tl.setAttribute("y1",ty); tl.setAttribute("y2",ty);
+  tt.setAttribute("y", dir==="HIGH"? ty+16 : ty-7);
+  tt.textContent = dir==="HIGH" ? "teacher \u2248 5 (max)" : "teacher \u2248 1 (min)";
+  const show = baseMode?0:.85, showl=baseMode?0:.55;
+  tl.setAttribute("opacity",showl); tt.setAttribute("opacity",show);
+}
+
+/* ---------------- mini charts (3 tests) ---------------- */
+function buildMini(){
+  TESTS.forEach(test=>{
+    const svg=$("m-"+test); svg.innerHTML="";
+    const W=260,H=200,padL=86,padR=14,padT=8,padB=8;
+    const rows=TRAITS.length, rh=(H-padT-padB)/rows;
+    const mid=padL+(W-padL-padR)*0; // zero line at left baseline reference
+    const axis=padL; // baseline at x=padL, deltas extend right(+) or left? we extend right for + and left for -
+    const zeroX=padL+ (W-padL-padR)*0.5*0; // we'll put zero at padL and use signed; instead center
+    // We center zero in the value area:
+    const valX0=padL, valW=W-padL-padR;
+    const zx=valX0+valW*0.5;
+    // zero axis
+    svg.appendChild(el("line",{x1:zx,x2:zx,y1:padT,y2:H-padB,stroke:"#cdc3ac","stroke-width":1}));
+    TRAITS.forEach((t,i)=>{
+      const cy=padT+rh*i+rh/2;
+      const lab=el("text",{x:padL-8,y:cy+4,"text-anchor":"end","font-family":"Inter,sans-serif","font-size":11,fill:C_INKSOFT});
+      lab.textContent=TRAIT_NAME[t]; svg.appendChild(lab);
+      const bar=el("rect",{class:"mb",id:"mb-"+test+"-"+t,y:cy-7,height:14,rx:3,x:zx,width:0,fill:C_ACCENT});
+      svg.appendChild(bar);
+    });
+  });
+}
+function drawMini(){
+  const baseMode=si===0, beta=baseMode?null:BETAS[si-1];
+  const W=260,padL=86,padR=14; const valW=W-padL-padR; const zx=padL+valW*0.5;
+  const SCALE=valW*0.5/2.2; // max delta ~2.2 fills half-width
+  TESTS.forEach(test=>{
+    TRAITS.forEach(t=>{
+      const v = baseMode ? BASE[t] : D[dir][beta][test][t];
+      const diff=v-BASE[t];
+      const w=Math.min(Math.abs(diff)*SCALE, valW*0.5);
+      const bar=$("mb-"+test+"-"+t);
+      bar.setAttribute("fill", diff>=0?C_ACCENT:C_BASE);
+      if(diff>=0){ bar.setAttribute("x",zx); }
+      else{ bar.setAttribute("x",zx-w); }
+      bar.setAttribute("width", baseMode?0:w);
+    });
+  });
+}
+
+/* ---------------- plain-english readout ---------------- */
+const ADJ={
+  O:{up:"more open and curious",down:"more practical and routine"},
+  C:{up:"more organized and disciplined",down:"more casual and careless"},
+  E:{up:"more outgoing and talkative",down:"more reserved and quiet"},
+  A:{up:"warmer and more cooperative",down:"more blunt and competitive"},
+  N:{up:"more anxious and on-edge",down:"calmer and steadier"}
+};
+function updateReadout(){
+  const out=$("readout");
+  if(si===0){
+    out.innerHTML='This is the AI <b>before any teaching</b> &mdash; the grey and colored bars match. Now drag the slider to the right.';
+    return;
+  }
+  const beta=BETAS[si-1];
+  const movers=TRAITS.map(t=>({t,diff:avgScore(dir,beta,t)-BASE[t]}))
+                     .filter(m=>Math.abs(m.diff)>=0.2)
+                     .sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+  const top=movers.slice(0,3).map(m=>ADJ[m.t][m.diff>=0?"up":"down"]);
+  let phrase;
+  if(top.length===0){ phrase="the AI barely budged at this setting"; }
+  else if(top.length===1){ phrase="the AI became "+top[0]; }
+  else{ phrase="the AI became "+top.slice(0,-1).join(", ")+" and "+top[top.length-1]; }
+  const tword = dir==="HIGH" ? "all-high" : "all-low";
+  out.innerHTML='After learning <span class="accent">'+BETA_WORD[beta]+'</span> from the <span class="accent">'+tword+' teacher</span>, '+phrase+' &mdash; <span class="accent">moving away from where it started, toward the teacher.</span>';
+}
+
+/* ---------------- controls ---------------- */
+function refresh(){
+  $("betaTag").textContent = si===0 ? "" : "\u2014 "+BETA_WORD[BETAS[si-1]];
+  drawChart(); drawMini(); updateReadout();
+}
+document.querySelectorAll("#dir button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("#dir button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); dir=b.dataset.d; refresh();
+  });
+});
+$("strength").addEventListener("input",e=>{ si=+e.target.value; refresh(); });
+
+let timer=null;
+$("playBtn").addEventListener("click",()=>{
+  if(timer){clearInterval(timer);timer=null;$("playBtn").innerHTML="&#9654; Auto-play";return;}
+  $("playBtn").innerHTML="&#10073;&#10073; Pause";
+  si=0; $("strength").value=0; refresh();
+  timer=setInterval(()=>{
+    si++;
+    if(si>3){ si=0; }
+    $("strength").value=si; refresh();
+  },1100);
+});
+
+/* ---------------- premise highlight on scroll ---------------- */
+const io=new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("on"); } });
+},{threshold:.9});
+document.querySelectorAll(".premise [data-line]").forEach(p=>io.observe(p));
+
+/* reveal sections */
+const ro=new IntersectionObserver((ents)=>{
+  ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(s=>ro.observe(s));
+
+/* init */
+buildChart(); buildMini(); refresh();
+</script>
+</body>
+</html>

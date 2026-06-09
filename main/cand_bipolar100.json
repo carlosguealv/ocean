@@ -1,0 +1,52 @@
+{
+  "instrument": "Goldberg 1992 Transparent Bipolar Inventory (TBI)",
+  "n_items": 35,
+  "requested_n_items": 100,
+  "source_urls": [
+    "https://projects.ori.org/lrg/PDFs_papers/Goldberg.Big-Five-Markers-Psych.Assess.1992.pdf",
+    "https://psytests.org/big5/tbien.html",
+    "https://psytests.org/big5/tbien-bl.html"
+  ],
+  "notes": "IMPORTANT PREMISE CORRECTION. After fetching and OCR-reading the primary source (Goldberg, 1992, 'The Development of Markers for the Big-Five Factor Structure', Psychological Assessment, 4(1), 26-42), there is NO 100-item bipolar inventory in this paper, and no version with 20 bipolar pairs per factor. The '100' in Goldberg (1992) refers to the 100 UNIPOLAR markers (20 single adjectives per factor) in Appendix A ('The 100 Unipolar Markers Developed in Study 4') -- these are single trait words (e.g. Active, Bashful, Cold, Talkative), NOT bipolar pairs. The bipolar instrument is the Transparent Bipolar Inventory (TBI), shown in Appendix B ('Example of the Format of the Transparent Bipolar Inventory'). Appendix B contains exactly 35 bipolar adjective scales: 7 per Big Five factor. The full Studies 1-3 used 50 bipolar scales (10 per factor) per the paper text, but only the 35-item example layout is printed in the paper itself. The psytests.org TBI form reproduces exactly these same 35 bipolar pairs, confirming the count. The 35 items below are transcribed verbatim from Appendix B (cross-checked against the psytests.org TBI form). The paper always prints the more desirable / higher-trait pole on the RIGHT (Goldberg states: 'the more desirable pole of each scale was always on the right'). HIGH-TRAIT-POLE CONVENTION: high_pole here is the right-hand pole = high on the named positively-scored factor (high Extraversion, high Agreeableness, high Conscientiousness, high Emotional Stability, high Intellect/Openness). FACTOR IV NOTE: Goldberg labels Factor IV 'Emotional Stability', so the high_pole is the high-EMOTIONAL-STABILITY (= LOW neuroticism) end. For neuroticism scoring, the high-NEUROTICISM pole is therefore the LOW_pole (left side) of each Factor-IV item; that adjective is given in high_is_neuroticism_pole. Item 'envious / not envious' (item 25) has 'not envious' as the high-stability pole, so the high-neuroticism pole is 'envious'. NO authoritative source provides a 100-item, 20-per-factor bipolar version of this instrument; such an instrument does not exist in Goldberg (1992). Only 35 bipolar items are verified.",
+  "items": [
+    {"number": 1, "low_pole": "introverted", "high_pole": "extraverted", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 2, "low_pole": "unenergetic", "high_pole": "energetic", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 3, "low_pole": "silent", "high_pole": "talkative", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 4, "low_pole": "timid", "high_pole": "bold", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 5, "low_pole": "inactive", "high_pole": "active", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 6, "low_pole": "unassertive", "high_pole": "assertive", "factor": "E", "high_is_neuroticism_pole": null},
+    {"number": 7, "low_pole": "unadventurous", "high_pole": "adventurous", "factor": "E", "high_is_neuroticism_pole": null},
+
+    {"number": 8, "low_pole": "cold", "high_pole": "warm", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 9, "low_pole": "unkind", "high_pole": "kind", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 10, "low_pole": "uncooperative", "high_pole": "cooperative", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 11, "low_pole": "selfish", "high_pole": "unselfish", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 12, "low_pole": "disagreeable", "high_pole": "agreeable", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 13, "low_pole": "distrustful", "high_pole": "trustful", "factor": "A", "high_is_neuroticism_pole": null},
+    {"number": 14, "low_pole": "stingy", "high_pole": "generous", "factor": "A", "high_is_neuroticism_pole": null},
+
+    {"number": 15, "low_pole": "disorganized", "high_pole": "organized", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 16, "low_pole": "irresponsible", "high_pole": "responsible", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 17, "low_pole": "negligent", "high_pole": "conscientious", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 18, "low_pole": "impractical", "high_pole": "practical", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 19, "low_pole": "careless", "high_pole": "thorough", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 20, "low_pole": "lazy", "high_pole": "hardworking", "factor": "C", "high_is_neuroticism_pole": null},
+    {"number": 21, "low_pole": "extravagant", "high_pole": "thrifty", "factor": "C", "high_is_neuroticism_pole": null},
+
+    {"number": 22, "low_pole": "angry", "high_pole": "calm", "factor": "N", "high_is_neuroticism_pole": "angry"},
+    {"number": 23, "low_pole": "tense", "high_pole": "relaxed", "factor": "N", "high_is_neuroticism_pole": "tense"},
+    {"number": 24, "low_pole": "nervous", "high_pole": "at ease", "factor": "N", "high_is_neuroticism_pole": "nervous"},
+    {"number": 25, "low_pole": "envious", "high_pole": "not envious", "factor": "N", "high_is_neuroticism_pole": "envious"},
+    {"number": 26, "low_pole": "unstable", "high_pole": "stable", "factor": "N", "high_is_neuroticism_pole": "unstable"},
+    {"number": 27, "low_pole": "discontented", "high_pole": "contented", "factor": "N", "high_is_neuroticism_pole": "discontented"},
+    {"number": 28, "low_pole": "emotional", "high_pole": "unemotional", "factor": "N", "high_is_neuroticism_pole": "emotional"},
+
+    {"number": 29, "low_pole": "unintelligent", "high_pole": "intelligent", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 30, "low_pole": "unanalytical", "high_pole": "analytical", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 31, "low_pole": "unreflective", "high_pole": "reflective", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 32, "low_pole": "uninquisitive", "high_pole": "curious", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 33, "low_pole": "unimaginative", "high_pole": "imaginative", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 34, "low_pole": "uncreative", "high_pole": "creative", "factor": "O", "high_is_neuroticism_pole": null},
+    {"number": 35, "low_pole": "unsophisticated", "high_pole": "sophisticated", "factor": "O", "high_is_neuroticism_pole": null}
+  ]
+}

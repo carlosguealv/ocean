@@ -1,0 +1,19 @@
+node_modules/
+dist/
+responses/
+.DS_Store
+*.log
+.env
+.venv*/
+.agents/
+.claude/
+.codex/
+.vscode/
+__pycache__/
+*.pyc
+experiment_artifacts/
+old_dpo_responses/
+
+# trained adapter weights (large) — keep code/data in main/, drop the weights
+main/adapters/
+main/adapters_*/
